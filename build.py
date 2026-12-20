@@ -70,18 +70,33 @@ FAQ = [
  ("¿Esta página es de Mercado Libre?", "No. La Señora de los Cupones es un sitio independiente que junta cupones públicos. Algunos enlaces son de afiliada: si comprás por ahí, podemos ganar una comisión sin costo extra para vos."),
 ]
 
+DIA = ACT.strftime("%d/%m")
+HORA = ACT.strftime("%H:%M")
+def tope_txt(lst):
+    montos = [c["valor"] for c in lst if c["tipo"] == "monto"]
+    pcts = [c["valor"] for c in lst if c["tipo"] == "porcentaje"]
+    if montos: return f"hasta {pesos(max(montos))} OFF"
+    if pcts: return f"hasta {max(pcts)}% OFF"
+    return ""
+def n_txt(n): return f"{n} vigente" if n == 1 else f"{n} vigentes"
+def titulo(base, lst):
+    partes = [x for x in (tope_txt(lst), n_txt(len(lst))) if x]
+    return f"{base} hoy {DIA}: " + ", ".join(partes)
+def desc(que, lst, extra):
+    return f"{len(lst)} {que} vigentes hoy {DIA}, revisados cada hora (última revisión {HORA} hs). {extra}"
+
 PAGINAS = {
- "": dict(f="todos", h1=f"Cupones de Mercado Libre de hoy", t=f"Cupones de Mercado Libre hoy ({MES}) | {NOMBRE}",
-          d="Cupones de descuento de Mercado Libre Argentina vigentes hoy, revisados cada hora. Códigos verificados, compra mínima, tope y vencimiento. Copiá y ahorrá.",
+ "": dict(f="todos", h1=f"Cupones de Mercado Libre de hoy", t=titulo("Cupones Mercado Libre", VIG),
+          d=desc("cupones de Mercado Libre Argentina", VIG, "Verificados y sin verificar, con compra mínima, tope y vencimiento. Copiá el código y ahorrá."),
           intro="Todos los cupones vigentes de Mercado Libre Argentina, revisados cada hora. Copiá el código y pegalo al pagar."),
- "cupones-monto-fijo/": dict(f="monto", h1="Cupones de Mercado Libre de monto fijo", t=f"Cupones de Mercado Libre de $ OFF ({MES}) | {NOMBRE}",
-          d="Cupones de Mercado Libre con descuento en pesos: $50.000, $80.000 y más OFF con su compra mínima. Lista actualizada cada hora.",
+ "cupones-monto-fijo/": dict(f="monto", h1="Cupones de Mercado Libre de monto fijo", t=titulo("Cupones Mercado Libre de $ OFF", filtrar("monto")),
+          d=desc("cupones de Mercado Libre con descuento en pesos", filtrar("monto"), "Con su compra mínima y vencimiento."),
           intro="Cupones que te descuentan una cantidad fija de pesos. Te sirven sobre todo en compras grandes que pasan la compra mínima."),
- "cupones-porcentaje/": dict(f="porcentaje", h1="Cupones de Mercado Libre con porcentaje de descuento", t=f"Cupones de Mercado Libre de % OFF ({MES}) | {NOMBRE}",
-          d="Cupones de Mercado Libre de 10%, 20% y más de descuento, con su tope y categorías. Revisados cada hora.",
+ "cupones-porcentaje/": dict(f="porcentaje", h1="Cupones de Mercado Libre con porcentaje de descuento", t=titulo("Cupones Mercado Libre de % OFF", filtrar("porcentaje")),
+          d=desc("cupones de Mercado Libre con porcentaje de descuento", filtrar("porcentaje"), "Con su tope y categorías."),
           intro="Cupones que descuentan un porcentaje del total hasta un tope. Fijate el tope: pasado ese número, el descuento ya no crece."),
- "cupones-por-categoria/": dict(f="categoria", h1="Cupones de Mercado Libre por categoría", t=f"Cupones de Mercado Libre por categoría ({MES}) | {NOMBRE}",
-          d="Cupones de Mercado Libre para categorías puntuales: Nintendo, autos, motos, servicios y más. Vigentes hoy y revisados cada hora.",
+ "cupones-por-categoria/": dict(f="categoria", h1="Cupones de Mercado Libre por categoría", t=titulo("Cupones Mercado Libre por categoría", filtrar("categoria")),
+          d=desc("cupones de Mercado Libre para categorías puntuales", filtrar("categoria"), "Nintendo, autos, motos, servicios y más."),
           intro="Cupones que valen solo para algunos productos o categorías. Revisá que lo que comprás entre en la categoría."),
 }
 
@@ -101,8 +116,7 @@ def head(path, t, d, ld):
 <meta property="og:image" content="{SITE_URL}/assets/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{e(t)}"><meta name="twitter:description" content="{e(d)}"><meta name="twitter:image" content="{SITE_URL}/assets/og.png">
 <link rel="icon" href="{'../' * path.count('/')}assets/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="preload" href="{'../' * path.count('/')}assets/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="{'../' * path.count('/')}assets/estilo.css">
 <script type="application/ld+json">{json.dumps(ld, ensure_ascii=False)}</script>
 </head>'''

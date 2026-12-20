@@ -1,3 +1,4 @@
+@font-face{font-family:Inter;font-style:normal;font-weight:500 900;font-display:swap;src:url(inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212,U+FEFF,U+FFFD}
 :root{color-scheme:dark;--bg:#16162e;--bg2:#2e1840;--panel:#23203f;--panel2:#2c2850;--ink:#fff;--soft:#b9b8d6;--line:rgba(255,255,255,.12);
 --g:linear-gradient(90deg,#f43f5e,#f97316,#facc15);--ok:#22c58b;--warn:#facc15;--wa:#25d366;--ig:#e1306c}
 *{box-sizing:border-box;min-width:0}
