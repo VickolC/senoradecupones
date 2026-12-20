@@ -1,6 +1,7 @@
 {
-  "actualizado": "2026-12-20T11:25:00-03:00",
+  "actualizado": "2026-12-20T16:48:00-03:00",
   "cupones": [
+    {"codigo": "MODANAVIDAD", "titulo": "15% OFF", "tipo": "porcentaje", "valor": 15, "minimo": 100, "tope": 50000, "aplica": "Moda y accesorios, productos seleccionados", "vence": "2026-12-31T23:59:00-03:00", "estado": "verificado", "fuente": "Cuponera de Mercado Libre y lo probó Vickol", "encontrado": "2026-12-20T14:06:00-03:00", "link": "https://meli.la/1xRJ5vR", "nota": "Vale solo en la app de Mercado Libre. No aplica a productos vendidos por Mercado Libre."},
     {"codigo": "RENOS80K", "titulo": "$80.000 OFF", "tipo": "monto", "valor": 80000, "minimo": 800000, "tope": null, "aplica": "Todo Mercado Libre", "vence": null, "estado": "verificado", "fuente": "Lo pasó Vickol y figura en cuponesvigentes.com.ar", "encontrado": "2026-12-20T10:40:00-03:00", "link": null, "nota": ""},
     {"codigo": "MAGIANAVIDAD50K", "titulo": "$50.000 OFF", "tipo": "monto", "valor": 50000, "minimo": 500000, "tope": null, "aplica": "Todo Mercado Libre", "vence": null, "estado": "verificado", "fuente": "Lo pasó Vickol y figura en cuponesvigentes.com.ar", "encontrado": "2026-12-20T10:40:00-03:00", "link": null, "nota": ""},
     {"codigo": "NAVIDADNINTENDO", "titulo": "$25.000 OFF", "tipo": "monto", "valor": 25000, "minimo": 700000, "tope": null, "aplica": "Productos Nintendo", "vence": "2026-12-25T00:00:00-03:00", "estado": "sin_verificar", "fuente": "cuponesvigentes.com.ar", "encontrado": "2026-12-20T11:20:00-03:00", "link": null, "nota": ""},
