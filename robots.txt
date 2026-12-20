@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://vickol.com.ar/senoradecupones/sitemap.xml

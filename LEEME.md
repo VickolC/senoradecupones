@@ -1,0 +1,34 @@
+# La Señora de los Cupones · sitio web
+
+Lo que se sube a internet es la carpeta `sitio/` (HTML + CSS + JS, sin frameworks).
+
+## Estructura
+- `sitio/cupones.json` — LOS CUPONES. Es lo único que cambia cada hora.
+- `sitio/productos.json` — ofertas relámpago y recomendados (arranca vacío; si está vacío se ve una tarjeta al perfil de afiliada).
+- `sitio/index.html` y las carpetas `cupones-monto-fijo/`, `cupones-porcentaje/`, `cupones-por-categoria/`, `como-usar-cupones-mercado-libre/` — páginas generadas por `build.py`. No editarlas a mano.
+- `sitio/assets/` — estilo.css, app.js, favicon.svg, og.png.
+- `sitio/sitemap.xml`, `sitio/robots.txt`, `sitio/404.html` — generados por `build.py`.
+- `build.py` — arma todo desde cupones.json. Arriba tiene `SITE_URL` (hoy `https://vickol.com.ar/senoradecupones`, servido por GitHub Pages desde el repo VickolC/senoradecupones, que hereda el dominio vickol.com.ar de su sitio principal).
+
+## Formato de cada cupón (en `cupones`)
+{"codigo": "RENOS80K", "titulo": "$80.000 OFF", "tipo": "monto" | "porcentaje",
+ "valor": 80000 (pesos) o 20 (porcentaje), "minimo": 800000 | null, "tope": 25000 | null,
+ "aplica": "Todo Mercado Libre" | "Productos Nintendo" | ...,
+ "vence": "2026-12-25T23:59:00-03:00" | null,
+ "estado": "verificado" | "sin_verificar" | "vencido",
+ "fuente": "texto corto", "encontrado": "2026-12-20T10:40:00-03:00", "link": null | link de afiliada, "nota": ""}
+Arriba de todo: "actualizado": hora de la pasada (ISO con -03:00).
+
+Verificado = visto en la fuente oficial de ML, o en dos fuentes distintas con vigencia del día (o lo pasó Vickol + una fuente).
+Un cupón con "vence" ya pasado se muestra solo como vencido, aunque diga otra cosa. Los que dejan de figurar en las fuentes o Vickol prueba y no andan: "estado": "vencido" con una nota. Borrar de la lista los vencidos de más de 7 días.
+
+## Pasada de cada hora
+1. Leer `sitio/cupones.json`, sumar los nuevos, actualizar estados, poner "actualizado".
+2. `python3 build.py` (reescribe páginas, sitemap con fecha nueva).
+3. Publicar (ver abajo). La web además relee cupones.json cada vez que alguien la abre y cada 15 minutos.
+
+## Ponerla online (gratis)
+Opción recomendada: repositorio en GitHub + Cloudflare Pages (o Netlify), carpeta a publicar `sitio/`, sin comando de build.
+Cada vez que la rutina sube un cupones.json nuevo al repo, se publica sola en 1 o 2 minutos.
+Dominio: subdominio `cupones.vickol.com.ar` con un registro CNAME en el DNS de vickol.com.ar, o un dominio propio aparte.
+Después: alta en Google Search Console, verificar el dominio y enviar `sitemap.xml`.
