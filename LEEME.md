@@ -36,7 +36,7 @@ Después: alta en Google Search Console, verificar el dominio y enviar `sitemap.
 ## Ofertas relámpago y del día (`productos.json`)
 {"actualizado": "...", "relampago": [ {"nombre": "...", "precio": 57899, "precio_antes": 188000, "descuento": "69% OFF",
   "link": "https://meli.la/... (link de afiliada de Vickol)", "imagen": "https://http2.mlstatic.com/...webp",
-  "vence": "2026-12-20T23:59:00-03:00", "nota": "Oferta del día en Mercado Libre"} ], "recomendados": [ mismo formato ]}
+  "vence": "2026-12-20T23:59:00-03:00", "nota": "Oferta del día en Mercado Libre"} ], "recomendados": [ mismo formato, sin "vence" ]}
 - Los productos con "vence" pasado se ocultan solos; si no queda ninguno se ve la tarjeta al perfil de afiliada.
 - Links de afiliada: Mercado Libre > Afiliados > Generador de productos recomendados (acepta varias URLs de producto a la vez; no acepta listados).
 - Las ofertas relámpago de ML duran pocas horas (cambian de a tandas); las "Oferta del día" duran el día. Para una lista fija conviene usar ofertas del día y renovarlas cada mañana.

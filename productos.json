@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-20T11:55:00-03:00",
+ "actualizado": "2026-12-20T12:35:00-03:00",
  "relampago": [
   {
    "nombre": "Almohada ortopédica cervical viscoelástica Guwet",
@@ -102,5 +102,186 @@
    "nota": "Oferta del día en Mercado Libre"
   }
  ],
- "recomendados": []
+ "recomendados": [
+  {
+   "nombre": "Celular Samsung Galaxy A16 128 GB, 6 GB RAM",
+   "precio": 599999,
+   "precio_antes": null,
+   "descuento": "Más vendido",
+   "link": "https://meli.la/2dXmxEt",
+   "imagen": "https://http2.mlstatic.com/D_Q_NP_2X_911302-MLA99950138601_112025-AB.webp",
+   "nota": "De los más vendidos de Mercado Libre. Precio al 20/12."
+  },
+  {
+   "nombre": "Celular Motorola Moto G15 4 GB + 128 GB",
+   "precio": 369999,
+   "precio_antes": null,
+   "descuento": "Más vendido",
+   "link": "https://meli.la/2bndAnf",
+   "imagen": "https://http2.mlstatic.com/D_Q_NP_2X_972427-MLA107465605386_032026-AB.webp",
+   "nota": "De los más vendidos de Mercado Libre. Precio al 20/12."
+  },
+  {
+   "nombre": "Celular Samsung Galaxy A17 256 GB, 8 GB RAM",
+   "precio": 674000,
+   "precio_antes": null,
+   "descuento": "Más vendido",
+   "link": "https://meli.la/1un8zrm",
+   "imagen": "https://http2.mlstatic.com/D_Q_NP_2X_893579-MLA113625105864_072026-AB.webp",
+   "nota": "De los más vendidos de Mercado Libre. Precio al 20/12."
+  },
+  {
+   "nombre": "Reloj inteligente Xiaomi Smart Band 11 Active",
+   "precio": 69899,
+   "precio_antes": 79999,
+   "descuento": "13% OFF",
+   "link": "https://meli.la/2AuWocL",
+   "imagen": "https://http2.mlstatic.com/D_Q_NP_2X_984344-MLA116042219795_082026-AB.webp",
+   "nota": "De los más vendidos de Mercado Libre. Precio al 20/12."
+  },
+  {
+   "nombre": "Auriculares Xiaomi Redmi Buds 6 Play bluetooth",
+   "precio": 28999,
+   "precio_antes": null,
+   "descuento": "Más vendido",
+   "link": "https://meli.la/1bC55wi",
+   "imagen": "https://http2.mlstatic.com/D_Q_NP_2X_715678-MLU78765136521_082024-AB.webp",
+   "nota": "De los más vendidos de Mercado Libre. Precio al 20/12."
+  },
+  {
+   "nombre": "Auriculares Sony WH CH520 bluetooth",
+   "precio": 86999,
+   "precio_antes": 114999,
+   "descuento": "24% OFF",
+   "link": "https://meli.la/2eisBMb",
+   "imagen": "https://http2.mlstatic.com/D_Q_NP_2X_840938-MLA99416676892_112025-AB.webp",
+   "nota": "De los más vendidos de Mercado Libre. Precio al 20/12."
+  },
+  {
+   "nombre": "Auriculares gamer Anker Soundcore P30i con cancelación de ruido",
+   "precio": 72170,
+   "precio_antes": 179270,
+   "descuento": "60% OFF",
+   "link": "https://meli.la/2sifFz9",
+   "imagen": "https://http2.mlstatic.com/D_Q_NP_2X_632746-MLA117473593978_102026-AB.webp",
+   "nota": "De los más vendidos de Mercado Libre. Precio al 20/12."
+  },
+  {
+   "nombre": "Auriculares Xiaomi Redmi Buds 8 Active, 37 horas de batería",
+   "precio": 47999,
+   "precio_antes": 59999,
+   "descuento": "20% OFF",
+   "link": "https://meli.la/1KjD5ws",
+   "imagen": "https://http2.mlstatic.com/D_Q_NP_2X_808059-MLA108298214531_032026-AB.webp",
+   "nota": "De los más vendidos de Mercado Libre. Precio al 20/12."
+  },
+  {
+   "nombre": "Notebook EXO Smart T38, 4 GB RAM, SSD 128 GB",
+   "precio": 377999,
+   "precio_antes": 569999,
+   "descuento": "34% OFF",
+   "link": "https://meli.la/1mpAbwe",
+   "imagen": "https://http2.mlstatic.com/D_Q_NP_2X_674154-MLA99475153990_112025-AB.webp",
+   "nota": "De los más vendidos de Mercado Libre. Precio al 20/12."
+  },
+  {
+   "nombre": "Notebook Asus Vivobook 14 Intel Core 3, 8 GB, 256 GB",
+   "precio": 869989,
+   "precio_antes": 2519999,
+   "descuento": "65% OFF",
+   "link": "https://meli.la/1TvjWZg",
+   "imagen": "https://http2.mlstatic.com/D_Q_NP_2X_686682-MLA123038475639_122026-AB.webp",
+   "nota": "De los más vendidos de Mercado Libre. Precio al 20/12."
+  },
+  {
+   "nombre": "Notebook Lenovo IdeaPad Slim 3 de 15,6 pulgadas, 8 GB RAM",
+   "precio": 849999,
+   "precio_antes": 999995,
+   "descuento": "15% OFF",
+   "link": "https://meli.la/2yjrTwC",
+   "imagen": "https://http2.mlstatic.com/D_Q_NP_2X_845734-MLA112934092297_062026-AB.webp",
+   "nota": "De los más vendidos de Mercado Libre. Precio al 20/12."
+  },
+  {
+   "nombre": "Joystick Sony DualSense para PlayStation 5",
+   "precio": 127698,
+   "precio_antes": null,
+   "descuento": "Más vendido",
+   "link": "https://meli.la/199HZvp",
+   "imagen": "https://http2.mlstatic.com/D_Q_NP_2X_720786-MLA121774688947_112026-AB.webp",
+   "nota": "De los más vendidos de Mercado Libre. Precio al 20/12."
+  },
+  {
+   "nombre": "Roku Streaming Stick con control de voz",
+   "precio": 85564,
+   "precio_antes": 122999,
+   "descuento": "30% OFF",
+   "link": "https://meli.la/2wjH7BG",
+   "imagen": "https://http2.mlstatic.com/D_Q_NP_2X_655745-MLA99925314687_112025-AB.webp",
+   "nota": "De los más vendidos de Mercado Libre. Precio al 20/12."
+  },
+  {
+   "nombre": "Mini drone Lifehack Pro con doble cámara 4K y 3 baterías",
+   "precio": 54999,
+   "precio_antes": 69999,
+   "descuento": "21% OFF",
+   "link": "https://meli.la/1wbYVrX",
+   "imagen": "https://http2.mlstatic.com/D_Q_NP_2X_603804-MLA113059074831_062026-AB.webp",
+   "nota": "De los más vendidos de Mercado Libre. Precio al 20/12."
+  },
+  {
+   "nombre": "Aspiradora 2 en 1 Gadnic vertical y de mano 600 W",
+   "precio": 62785,
+   "precio_antes": 138749,
+   "descuento": "55% OFF",
+   "link": "https://meli.la/2nVqo1K",
+   "imagen": "https://http2.mlstatic.com/D_Q_NP_2X_928530-MLA109897100656_042026-AB.webp",
+   "nota": "De los más vendidos de Mercado Libre. Precio al 20/12."
+  },
+  {
+   "nombre": "Ventilador de techo retráctil con luz y control remoto",
+   "precio": 119999,
+   "precio_antes": 249999,
+   "descuento": "52% OFF",
+   "link": "https://meli.la/1EDwshE",
+   "imagen": "https://http2.mlstatic.com/D_Q_NP_2X_700954-MLA120890731183_112026-AB.webp",
+   "nota": "De los más vendidos de Mercado Libre. Precio al 20/12."
+  },
+  {
+   "nombre": "Máquina para hacer soda Sodastream Terra",
+   "precio": 98599,
+   "precio_antes": 151699,
+   "descuento": "35% OFF",
+   "link": "https://meli.la/1N7obhX",
+   "imagen": "https://http2.mlstatic.com/D_Q_NP_2X_619183-MLA118014300445_092026-AB.webp",
+   "nota": "De los más vendidos de Mercado Libre. Precio al 20/12."
+  },
+  {
+   "nombre": "Aire acondicionado split inverter frío calor Philco",
+   "precio": 819999,
+   "precio_antes": 1499999,
+   "descuento": "45% OFF",
+   "link": "https://meli.la/1ep1LzJ",
+   "imagen": "https://http2.mlstatic.com/D_Q_NP_2X_831278-MLA120085729807_102026-AB.webp",
+   "nota": "De los más vendidos de Mercado Libre. Precio al 20/12."
+  },
+  {
+   "nombre": "Plancha vertical a vapor para ropa Novohome",
+   "precio": 47990,
+   "precio_antes": 59990,
+   "descuento": "20% OFF",
+   "link": "https://meli.la/1hsq8oM",
+   "imagen": "https://http2.mlstatic.com/D_Q_NP_2X_607231-MLA116193529093_082026-AB.webp",
+   "nota": "De los más vendidos de Mercado Libre. Precio al 20/12."
+  },
+  {
+   "nombre": "Kit Starlink de internet satelital estándar V4",
+   "precio": 399000,
+   "precio_antes": 499999,
+   "descuento": "20% OFF",
+   "link": "https://meli.la/1R74u8n",
+   "imagen": "https://http2.mlstatic.com/D_Q_NP_2X_937298-MLA121672456477_112026-AB.webp",
+   "nota": "De los más vendidos de Mercado Libre. Precio al 20/12."
+  }
+ ]
 }

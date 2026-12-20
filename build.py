@@ -43,7 +43,7 @@ def card(c, i):
     if not c.get("vence"): vt = "Sin fecha informada"
     elif x: vt = "Vencido"
     else: vt = fecha(c["vence"])
-    tope = pesos(c["tope"]) if c.get("tope") else ("—" if c["tipo"] == "monto" else "No informado")
+    tope = pesos(c["tope"]) if c.get("tope") else ("No aplica" if c["tipo"] == "monto" else "No informado")
     nota = f'<div class="src">{e(c["nota"])}</div>' if c.get("nota") else ""
     go = "" if x else f'<a class="btn ml go" href="{e(c.get("link") or PERFIL)}" target="_blank" rel="sponsored noopener">Usar en Mercado Libre</a>'
     sv = " sv" if c["estado"] == "sin_verificar" and not x else ""

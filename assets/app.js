@@ -26,7 +26,7 @@ function card(c,i){
   return `<article class="cup${c.estado==='sin_verificar'&&!x?' sv':''}" style="--c:${COLORES[i%COLORES.length]}" data-tipo="${esc(c.tipo)}" data-estado="${esc(c.estado)}">
 <div class="tk"><span class="est ${est[0]}">${est[1]}</span><div class="val">${esc(c.titulo)}</div><div class="ap">${esc(c.aplica)}</div></div>
 <div class="bd"><div class="code"><span>${esc(c.codigo)}</span><button type="button" data-copiar="${esc(c.codigo)}" aria-label="Copiar el código ${esc(c.codigo)}">Copiar</button></div>
-<dl class="dl"><dt>Compra mínima</dt><dd>${c.minimo?pesos(c.minimo):'No informada'}</dd><dt>Tope</dt><dd>${c.tope?pesos(c.tope):(c.tipo==='monto'?'—':'No informado')}</dd><dt>Vence</dt><dd>${esc(venceTxt(c))}</dd></dl>
+<dl class="dl"><dt>Compra mínima</dt><dd>${c.minimo?pesos(c.minimo):'No informada'}</dd><dt>Tope</dt><dd>${c.tope?pesos(c.tope):(c.tipo==='monto'?'No aplica':'No informado')}</dd><dt>Vence</dt><dd>${esc(venceTxt(c))}</dd></dl>
 ${c.nota?`<div class="src">${esc(c.nota)}</div>`:''}<div class="src">Fuente: ${esc(c.fuente)} · encontrado ${esc(fecha(c.encontrado))}</div>
 ${x?'':`<a class="btn ml go" href="${esc(link)}" target="_blank" rel="sponsored noopener">Usar en Mercado Libre</a>`}</div></article>`;
 }
