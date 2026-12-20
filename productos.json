@@ -1,5 +1,106 @@
 {
-  "actualizado": "2026-12-20T11:25:00-03:00",
-  "relampago": [],
-  "recomendados": []
+ "actualizado": "2026-12-20T11:55:00-03:00",
+ "relampago": [
+  {
+   "nombre": "Almohada ortopédica cervical viscoelástica Guwet",
+   "precio": 57899,
+   "precio_antes": 188000,
+   "descuento": "69% OFF",
+   "link": "https://meli.la/2r7dJsg",
+   "imagen": "https://http2.mlstatic.com/D_Q_NP_2X_941490-MLA121039460088_112026-AB.webp",
+   "vence": "2026-12-20T23:59:00-03:00",
+   "nota": "Oferta del día en Mercado Libre"
+  },
+  {
+   "nombre": "Bloques magnéticos Waggs traslúcidos, set de 60 piezas",
+   "precio": 33201,
+   "precio_antes": 88693,
+   "descuento": "62% OFF",
+   "link": "https://meli.la/1iKaiEN",
+   "imagen": "https://http2.mlstatic.com/D_Q_NP_2X_783681-MLA114435124308_082026-AB.webp",
+   "vence": "2026-12-20T23:59:00-03:00",
+   "nota": "Oferta del día en Mercado Libre"
+  },
+  {
+   "nombre": "Cámara de seguridad Gadnic IP exterior Full HD con visión nocturna",
+   "precio": 40249,
+   "precio_antes": 99999,
+   "descuento": "59% OFF",
+   "link": "https://meli.la/1Tf1Sg5",
+   "imagen": "https://http2.mlstatic.com/D_Q_NP_2X_664281-MLA98525487458_112025-AB.webp",
+   "vence": "2026-12-20T23:59:00-03:00",
+   "nota": "Oferta del día en Mercado Libre"
+  },
+  {
+   "nombre": "Cerradura inteligente Ezviz DL03 con códigos y wifi",
+   "precio": 158160,
+   "precio_antes": 372500,
+   "descuento": "57% OFF",
+   "link": "https://meli.la/2dbdyvL",
+   "imagen": "https://http2.mlstatic.com/D_Q_NP_2X_607270-MLA115649603255_082026-AB.webp",
+   "vence": "2026-12-20T23:59:00-03:00",
+   "nota": "Oferta del día en Mercado Libre"
+  },
+  {
+   "nombre": "Colchón Norden Zenith híbrido 1 ½ plaza 90x190",
+   "precio": 240769,
+   "precio_antes": 547799,
+   "descuento": "56% OFF",
+   "link": "https://meli.la/28jgySD",
+   "imagen": "https://http2.mlstatic.com/D_Q_NP_2X_637394-MLA116563769360_092026-AB.webp",
+   "vence": "2026-12-20T23:59:00-03:00",
+   "nota": "Oferta del día en Mercado Libre"
+  },
+  {
+   "nombre": "Power bank inalámbrico Gadnic 5000 mAh carga rápida",
+   "precio": 27149,
+   "precio_antes": 53349,
+   "descuento": "49% OFF",
+   "link": "https://meli.la/1aYnG6r",
+   "imagen": "https://http2.mlstatic.com/D_Q_NP_2X_613264-MLA99455271304_112025-AB.webp",
+   "vence": "2026-12-20T23:59:00-03:00",
+   "nota": "Oferta del día en Mercado Libre"
+  },
+  {
+   "nombre": "Kit 2 cámaras de seguridad solares Geotek 4 MP wifi",
+   "precio": 256062,
+   "precio_antes": 497999,
+   "descuento": "48% OFF",
+   "link": "https://meli.la/26dwAp2",
+   "imagen": "https://http2.mlstatic.com/D_Q_NP_2X_837445-MLA116943154963_082026-AB.webp",
+   "vence": "2026-12-20T23:59:00-03:00",
+   "nota": "Oferta del día en Mercado Libre"
+  },
+  {
+   "nombre": "Sierra caladora Vöhler 550 W con accesorios",
+   "precio": 56757,
+   "precio_antes": 101999,
+   "descuento": "44% OFF",
+   "link": "https://meli.la/1qrpNjC",
+   "imagen": "https://http2.mlstatic.com/D_Q_NP_2X_838472-MLA119241787608_112026-AB.webp",
+   "vence": "2026-12-20T23:59:00-03:00",
+   "nota": "Oferta del día en Mercado Libre"
+  },
+  {
+   "nombre": "Silla gamer ergonómica Vöhler reclinable",
+   "precio": 162747,
+   "precio_antes": 243409,
+   "descuento": "33% OFF",
+   "link": "https://meli.la/2wUAwry",
+   "imagen": "https://http2.mlstatic.com/D_Q_NP_2X_638986-MLA99555659894_122025-AB.webp",
+   "vence": "2026-12-20T23:59:00-03:00",
+   "nota": "Oferta del día en Mercado Libre"
+  },
+  {
+   "nombre": "Cámara de fotos instantánea T-Go que imprime, para chicos",
+   "precio": 55063,
+   "precio_antes": 82688,
+   "descuento": "33% OFF",
+   "link": "https://meli.la/32JRg4S",
+   "imagen": "https://http2.mlstatic.com/D_Q_NP_2X_613662-MLA102193662249_122025-AB.webp",
+   "vence": "2026-12-20T23:59:00-03:00",
+   "nota": "Oferta del día en Mercado Libre"
+  }
+ ],
+ "recomendados": []
 }

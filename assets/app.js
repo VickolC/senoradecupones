@@ -91,8 +91,8 @@ async function cargar(){
     const r=await fetch(base+'productos.json?t='+Date.now(),{cache:'no-store'});
     if(!r.ok)return;const p=await r.json();
     for(const k of ['relampago','recomendados']){
-      const el=document.getElementById(k);if(!el||!p[k]?.length)continue;
-      el.innerHTML=p[k].map(x=>`<article class="prod"><span class="off">${esc(x.descuento||'')}</span><strong>${esc(x.nombre)}</strong><div><b>${x.precio?pesos(x.precio):''}</b> ${x.precio_antes?`<s>${pesos(x.precio_antes)}</s>`:''}</div>${x.nota?`<small>${esc(x.nota)}</small>`:''}<a class="btn ml" href="${esc(x.link||PERFIL)}" target="_blank" rel="sponsored noopener">Ver en Mercado Libre</a></article>`).join('');
+      const el=document.getElementById(k);const items=(p[k]||[]).filter(x=>!x.vence||new Date(x.vence)>new Date());if(!el||!items.length)continue;
+      el.innerHTML=items.map(x=>`<article class="prod">${x.imagen?`<img src="${esc(x.imagen)}" alt="${esc(x.nombre)}" loading="lazy" width="300" height="300">`:''}<span class="off">${esc(x.descuento||'')}</span><strong>${esc(x.nombre)}</strong><div><b>${x.precio?pesos(x.precio):''}</b> ${x.precio_antes?`<s>${pesos(x.precio_antes)}</s>`:''}</div>${x.nota?`<small>${esc(x.nota)}</small>`:''}${x.vence?`<small>Vale hasta ${esc(fecha(x.vence))}</small>`:''}<a class="btn ml" href="${esc(x.link||PERFIL)}" target="_blank" rel="sponsored noopener">Ver en Mercado Libre</a></article>`).join('');
     }
   }catch{}
 }

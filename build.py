@@ -159,7 +159,7 @@ def pagina_cupones(path, cfg):
     extra = ""
     if path == "":
         extra = f'''
-<section class="band w" id="relampago-sec"><h2>Ofertas relámpago</h2><p class="lead">Productos con descuento por tiempo limitado, elegidos a mano.</p>
+<section class="band w" id="relampago-sec"><h2>Ofertas relámpago y del día</h2><p class="lead">Productos con descuento por tiempo limitado, elegidos a mano. Los precios son los de Mercado Libre al momento de cargarlos.</p>
 <div class="prods" id="relampago"><article class="prod"><strong>Mirá las ofertas que elegí hoy</strong><small>Mis recomendados y ofertas del día, en mi perfil de Mercado Libre.</small><a class="btn ml" href="{PERFIL}" target="_blank" rel="sponsored noopener">Ver en Mercado Libre</a></article></div></section>
 <section class="band w"><h2>Recomendados de la Señora</h2><p class="lead">Productos que vale la pena mirar, con buen precio y buenas opiniones.</p>
 <div class="prods" id="recomendados"><article class="prod"><strong>Mis recomendados</strong><small>Los productos que recomiendo, todos en un mismo lugar.</small><a class="btn ml" href="{PERFIL}" target="_blank" rel="sponsored noopener">Ver recomendados</a></article></div></section>'''
