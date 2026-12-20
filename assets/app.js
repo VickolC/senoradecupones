@@ -8,7 +8,7 @@ const grid=document.getElementById('cupones');
 const gridV=document.getElementById('vencidos-grid');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const pesos=n=>'$'+Number(n).toLocaleString('es-AR');
-const fecha=iso=>new Date(iso).toLocaleString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})+' hs';
+const fecha=iso=>new Date(iso).toLocaleString('es-AR',{timeZone:'America/Argentina/Buenos_Aires',day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'})+' hs';
 let datos=[],filtro=filtroPagina==='todos'?'todos':filtroPagina,busca='',orden='destacados';
 
 const vencido=c=>c.estado==='vencido'||(c.vence&&new Date(c.vence)<new Date());
