@@ -41,3 +41,13 @@ Después: alta en Google Search Console, verificar el dominio y enviar `sitemap.
 - Links de afiliada: Mercado Libre > Afiliados > Generador de productos recomendados (acepta varias URLs de producto a la vez; no acepta listados).
 - Las ofertas relámpago de ML duran pocas horas (cambian de a tandas); las "Oferta del día" duran el día. Para una lista fija conviene usar ofertas del día y renovarlas cada mañana.
 - Cambiar productos.json no requiere correr build.py (la web lo lee al abrir), pero no molesta.
+
+## Tienda (30/12)
+Página `tienda/` generada por build.py desde `productos.json`:
+- `categorias`: [{"id","nombre","bajada"}], en el orden en que se muestran.
+- `recomendados`: cada producto lleva además `"categoria"` (un id de arriba) y `"visto"` (AAAA-MM-DD, día en que se miró el precio).
+  Si el precio tiene más de 3 días (`PRECIO_DIAS` en build.py), no se muestra: la tarjeta dice "Mirá el precio de hoy en Mercado Libre".
+- `listas`: listas de afiliada de Vickol [{"nombre","bajada","link"}].
+Pasada diaria de la tienda: revisar cada producto en ML (precio, descuento, stock), actualizar `precio`, `precio_antes`, `descuento`, `visto`;
+sacar los que no tienen stock; correr `python3 build.py` y publicar. Productos nuevos necesitan link de afiliada:
+ML > Afiliados > Generador de productos recomendados (con la sesión de Vickol).

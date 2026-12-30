@@ -45,7 +45,7 @@ function ahorro(c,m){
   if(c.tope)a=Math.min(a,c.tope);
   return Math.min(a,m);
 }
-function pintar(){
+function pintar(){if(!grid)return;
   const m=Number(document.getElementById('monto')?.value||0);
   let vig=datos.filter(c=>!vencido(c)&&pasa(c));
   const ven=datos.filter(vencido);

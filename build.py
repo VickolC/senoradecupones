@@ -122,7 +122,7 @@ def head(path, t, d, ld):
 </head>'''
 
 def nav(path, b):
-    items = [("", "Todos"), ("cupones-monto-fijo/", "$ OFF"), ("cupones-porcentaje/", "% OFF"), ("cupones-por-categoria/", "Por categoría"), ("como-usar-cupones-mercado-libre/", "Cómo usarlos")]
+    items = [("", "Todos"), ("cupones-monto-fijo/", "$ OFF"), ("cupones-porcentaje/", "% OFF"), ("cupones-por-categoria/", "Por categoría"), ("como-usar-cupones-mercado-libre/", "Cómo usarlos"), ("tienda/", "Tienda")]
     links = "".join(f'<a href="{b}{p}"{" aria-current=\"page\"" if p == path else ""}>{n}</a>' for p, n in items)
     return f'''<header class="top"><div class="w"><a class="logo" href="{b}">{LOGO}<span>La Señora<br>de los Cupones</span></a><nav class="nav" aria-label="Secciones">{links}</nav></div></header>'''
 
@@ -131,7 +131,7 @@ def social_btns():
 
 def pie(b):
     return f'''<footer><div class="w">
-<nav aria-label="Pie"><a href="{b}">Cupones de hoy</a><a href="{b}cupones-monto-fijo/">Cupones $ OFF</a><a href="{b}cupones-porcentaje/">Cupones % OFF</a><a href="{b}cupones-por-categoria/">Por categoría</a><a href="{b}como-usar-cupones-mercado-libre/">Cómo usar cupones</a><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a href="{IG}" target="_blank" rel="noopener">Instagram</a><a href="{PERFIL}" target="_blank" rel="sponsored noopener">Mis recomendados en Mercado Libre</a></nav>
+<nav aria-label="Pie"><a href="{b}">Cupones de hoy</a><a href="{b}cupones-monto-fijo/">Cupones $ OFF</a><a href="{b}cupones-porcentaje/">Cupones % OFF</a><a href="{b}cupones-por-categoria/">Por categoría</a><a href="{b}como-usar-cupones-mercado-libre/">Cómo usar cupones</a><a href="{b}tienda/">Tienda</a><a href="{WA}" target="_blank" rel="noopener">WhatsApp</a><a href="{IG}" target="_blank" rel="noopener">Instagram</a><a href="{PERFIL}" target="_blank" rel="sponsored noopener">Mis recomendados en Mercado Libre</a></nav>
 <p>La Señora de los Cupones es un sitio independiente y no pertenece a Mercado Libre. Los cupones dependen de las condiciones de Mercado Libre y pueden agotarse o cambiar sin aviso. Algunos enlaces son de afiliada: si comprás por ahí, podemos ganar una comisión sin costo extra para vos.</p>
 <p>© {ACT.year} La Señora de los Cupones · @senoradecupones</p></div></footer>
 <div class="dock">{social_btns()}</div>
@@ -236,14 +236,71 @@ def pagina_guia():
 {pie(b)}'''
     return head(path, t, d, ld) + body
 
+# ---------- Tienda (productos de afiliada por categoría) ----------
+PRECIO_DIAS = 3   # un precio visto hace más días que esto no se muestra: se invita a ver el precio en ML
+def pagina_tienda():
+    path = "tienda/"; b = "../"
+    try: pr = json.loads((RAIZ / "productos.json").read_text(encoding="utf-8"))
+    except Exception: pr = {}
+    cats = pr.get("categorias", []); prods = pr.get("recomendados", []); listas = pr.get("listas", [])
+    def fresco(x):
+        v = x.get("visto")
+        if not v: return False
+        try: return (AHORA.date() - dt.date.fromisoformat(v)).days <= PRECIO_DIAS
+        except Exception: return False
+    def tarjeta(x):
+        img = f'<img src="{e(x["imagen"])}" alt="{e(x["nombre"])}" loading="lazy" width="300" height="300">' if x.get("imagen") else ""
+        if x.get("precio") and fresco(x):
+            precio = f'<div><b>{pesos(x["precio"])}</b> ' + (f'<s>{pesos(x["precio_antes"])}</s>' if x.get("precio_antes") else "") + '</div>'
+            off = f'<span class="off">{e(x["descuento"])}</span>' if x.get("descuento") else ""
+            nota = f'<small>Precio visto el {dt.date.fromisoformat(x["visto"]).strftime("%d/%m")}</small>'
+        else:
+            precio = off = ""; nota = '<small>Mirá el precio de hoy en Mercado Libre</small>'
+        link = e(x.get("link") or PERFIL)
+        return f'<article class="prod">{img}<strong>{e(x["nombre"])}</strong>{precio}{off}{nota}<a class="btn ml" href="{link}" target="_blank" rel="sponsored noopener">Ver en Mercado Libre</a></article>'
+    secciones = ""; saltos = ""; items_ld = []
+    for c in cats:
+        lst = [x for x in prods if x.get("categoria") == c["id"]]
+        if not lst: continue
+        cid = e(c["id"]); cn = e(c["nombre"]); cb = e(c.get("bajada", ""))
+        saltos += f'<a class="chip" href="#{cid}">{cn}</a>'
+        tarjetas = "".join(tarjeta(x) for x in lst)
+        secciones += f'<section class="band w" id="{cid}"><h2>{cn}</h2><p class="lead">{cb}</p><div class="gondola">{tarjetas}</div></section>'
+        items_ld += lst
+    if listas:
+        saltos += '<a class="chip" href="#listas">Mis listas</a>'
+        ls = "".join(f'<a class="lista" href="{e(l["link"])}" target="_blank" rel="sponsored noopener"><strong>{e(l["nombre"])}</strong><small>{e(l.get("bajada", ""))}</small><span>Ver la lista</span></a>' for l in listas)
+        secciones += f'<section class="band w" id="listas"><h2>Mis listas en Mercado Libre</h2><p class="lead">Si no encontrás lo que buscás acá, en mis listas hay muchísimo más.</p><div class="listas">{ls}</div></section>'
+    if not secciones:
+        secciones = f'<section class="band w"><div class="prods"><article class="prod solo"><strong>Mis recomendados</strong><small>Todos los productos que recomiendo, en un mismo lugar.</small><a class="btn" href="{PERFIL}" target="_blank" rel="sponsored noopener">Ver recomendados</a></article></div></section>'
+    t = "Tienda de La Señora de los Cupones: productos recomendados en Mercado Libre"
+    d = "Celulares, auriculares, notebooks, juegos y electro que recomienda La Señora de los Cupones, con link directo a Mercado Libre. Combinalos con los cupones del día."
+    ld = {"@context": "https://schema.org", "@graph": [bread_ld(path, "Tienda"), {"@type": "ItemList", "name": "Productos recomendados", "itemListElement": [
+        {"@type": "ListItem", "position": i + 1, "name": x["nombre"], "url": x.get("link") or PERFIL} for i, x in enumerate(items_ld)]}]}
+    body = f"""<body>
+{nav(path, b)}
+{crumbs(b, "Tienda")}
+<main data-base="{b}">
+<section class="w head"><div><h1>La tienda de la Señora</h1><p>Productos que elegí por buen precio y buenas opiniones. Comprás en Mercado Libre, con su envío y su garantía. Antes de pagar, fijate si algún <a href="{b}">cupón de hoy</a> te sirve.</p></div></section>
+<nav class="w saltos" aria-label="Categorías">{saltos}</nav>
+{secciones}
+<p class="w aviso">Los links de esta página son de afiliada: si comprás por ahí, puedo ganar una comisión sin costo extra para vos. Precios y stock los define Mercado Libre y pueden cambiar.</p>
+</main>
+<section class="w band"><h2>Seguí a la Señora</h2><p class="lead">Cupones nuevos al celu por WhatsApp y las promos del día en Instagram.</p><div class="btns">{social_btns()}</div></section>
+{pie(b)}"""
+    return head(path, t, d, ld) + body
+
+
 def main():
     for path, cfg in PAGINAS.items():
         out = RAIZ / path / "index.html"; out.parent.mkdir(parents=True, exist_ok=True)
         out.write_text(pagina_cupones(path, cfg), encoding="utf-8")
     g = RAIZ / "como-usar-cupones-mercado-libre" / "index.html"; g.parent.mkdir(exist_ok=True)
     g.write_text(pagina_guia(), encoding="utf-8")
+    tnd = RAIZ / "tienda" / "index.html"; tnd.parent.mkdir(exist_ok=True)
+    tnd.write_text(pagina_tienda(), encoding="utf-8")
     hoy = ACT.date().isoformat()
-    urls = list(PAGINAS) + ["como-usar-cupones-mercado-libre/"]
+    urls = list(PAGINAS) + ["como-usar-cupones-mercado-libre/", "tienda/"]
     (RAIZ / "sitemap.xml").write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
         "".join(f"  <url><loc>{SITE_URL}/{u}</loc><lastmod>{hoy}</lastmod><changefreq>hourly</changefreq></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
     (RAIZ / ".nojekyll").write_text("", encoding="utf-8")

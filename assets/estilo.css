@@ -97,3 +97,16 @@ footer nav{display:flex;flex-wrap:wrap;gap:6px 16px}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+/* tienda */
+.saltos{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.saltos .chip{display:inline-flex;align-items:center;text-decoration:none}
+.gondola{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:14px}
+.gondola .btn{margin-top:auto}
+.listas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:14px}
+.lista{display:flex;flex-direction:column;gap:6px;padding:18px;border-radius:16px;background:var(--panel);border:1px solid var(--line);color:#fff;text-decoration:none}
+.lista strong{font-size:20px}.lista small{color:var(--soft)}
+.lista span{margin-top:10px;align-self:flex-start;background:#ffe600;color:#16162e;font-weight:800;padding:9px 14px;border-radius:10px}
+.lista:hover{border-color:#f97316}
+.aviso{color:var(--soft);font-size:14px;margin-top:40px}
+.head a{color:#fff}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
